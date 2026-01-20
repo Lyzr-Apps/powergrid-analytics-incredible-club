@@ -1,0 +1,377 @@
+{
+  "agent_name": "Risk Assessment Analyst",
+  "agent_id": "696f4e5db50537828e0b0fb2",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes project risks and returns risk scores, unmitigated risks, top risks, mitigation strategies, and emerging risks",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "overall_risk_score": "number",
+      "risk_category_breakdown": {
+        "technical_risks": "number",
+        "schedule_risks": "number",
+        "budget_risks": "number",
+        "safety_risks": "number",
+        "regulatory_risks": "number"
+      },
+      "unmitigated_risks": [
+        {
+          "risk_id": "string",
+          "risk_name": "string",
+          "category": "string",
+          "probability": "string",
+          "impact": "string",
+          "exposure_value": "number",
+          "description": "string",
+          "current_status": "string"
+        }
+      ],
+      "top_risks": [
+        {
+          "risk_name": "string",
+          "severity": "string",
+          "potential_cost_impact": "number",
+          "potential_schedule_impact_days": "number",
+          "likelihood_percentage": "number"
+        }
+      ],
+      "mitigation_strategies": [
+        {
+          "risk_name": "string",
+          "strategy": "string",
+          "recommended_actions": [
+            "string"
+          ],
+          "estimated_mitigation_cost": "number",
+          "expected_risk_reduction": "string",
+          "implementation_timeline": "string"
+        }
+      ],
+      "emerging_risks": [
+        {
+          "risk_name": "string",
+          "description": "string",
+          "early_warning_indicators": [
+            "string"
+          ],
+          "recommended_monitoring": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "overall_risk_score": 74,
+      "risk_category_breakdown": {
+        "technical_risks": 3,
+        "schedule_risks": 3,
+        "budget_risks": 2,
+        "safety_risks": 2,
+        "regulatory_risks": 2
+      },
+      "unmitigated_risks": [
+        {
+          "risk_id": "R1",
+          "risk_name": "Monsoon Flooding at Site",
+          "category": "technical",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 25,
+          "description": "Heavy seasonal rains could result in substation site flooding, causing damage and work stoppages.",
+          "current_status": "unmitigated"
+        },
+        {
+          "risk_id": "R2",
+          "risk_name": "Equipment Vendor Delay",
+          "category": "schedule",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 25,
+          "description": "Critical primary equipment shipments may be delayed by supply chain disruptions or vendor performance issues.",
+          "current_status": "unmitigated"
+        },
+        {
+          "risk_id": "R3",
+          "risk_name": "Skilled Labor Shortage",
+          "category": "technical",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 24,
+          "description": "Difficulty sourcing experienced technicians and high-voltage specialists could delay installation and commissioning.",
+          "current_status": "unmitigated"
+        }
+      ],
+      "top_risks": [
+        {
+          "risk_name": "Monsoon Flooding at Site",
+          "severity": "critical",
+          "potential_cost_impact": 1200000,
+          "potential_schedule_impact_days": 45,
+          "likelihood_percentage": 70
+        },
+        {
+          "risk_name": "Equipment Vendor Delay",
+          "severity": "high",
+          "potential_cost_impact": 900000,
+          "potential_schedule_impact_days": 60,
+          "likelihood_percentage": 65
+        },
+        {
+          "risk_name": "Skilled Labor Shortage",
+          "severity": "high",
+          "potential_cost_impact": 600000,
+          "potential_schedule_impact_days": 30,
+          "likelihood_percentage": 60
+        },
+        {
+          "risk_name": "Regulatory Approval Delay",
+          "severity": "medium",
+          "potential_cost_impact": 250000,
+          "potential_schedule_impact_days": 20,
+          "likelihood_percentage": 40
+        }
+      ],
+      "mitigation_strategies": [
+        {
+          "risk_name": "Monsoon Flooding at Site",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Install temporary drainage and dewatering pumps",
+            "Schedule civil works outside peak monsoon periods",
+            "Construct permanent flood barriers where feasible"
+          ],
+          "estimated_mitigation_cost": 300000,
+          "expected_risk_reduction": "60%",
+          "implementation_timeline": "Immediate (within 1-2 months)"
+        },
+        {
+          "risk_name": "Equipment Vendor Delay",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Negotiate with multiple vendor sources / dual sourcing",
+            "Align contract incentives/penalties for on-time delivery",
+            "Advance ordering of longest lead-time items"
+          ],
+          "estimated_mitigation_cost": 180000,
+          "expected_risk_reduction": "50%",
+          "implementation_timeline": "Within 1 month"
+        },
+        {
+          "risk_name": "Skilled Labor Shortage",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Engage with labor agencies for early recruitment",
+            "Offer project-specific training to upskill local workforce",
+            "Provide retention bonuses for key personnel"
+          ],
+          "estimated_mitigation_cost": 150000,
+          "expected_risk_reduction": "40%",
+          "implementation_timeline": "1-3 months"
+        },
+        {
+          "risk_name": "Regulatory Approval Delay",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Early engagement with regulatory agencies",
+            "Allocate specialist resources to manage documentation",
+            "Monitor and expedite outstanding submissions"
+          ],
+          "estimated_mitigation_cost": 40000,
+          "expected_risk_reduction": "30%",
+          "implementation_timeline": "Immediate (continuous monitoring)"
+        },
+        {
+          "risk_name": "Contingency Reserve Shortfall",
+          "strategy": "accept",
+          "recommended_actions": [
+            "Seek management approval to raise contingency to minimum 12%",
+            "Monitor reserves utilization monthly"
+          ],
+          "estimated_mitigation_cost": 0,
+          "expected_risk_reduction": "Would increase budget resilience by 4%",
+          "implementation_timeline": "1 month"
+        }
+      ],
+      "emerging_risks": [
+        {
+          "risk_name": "Inflationary Cost Escalation",
+          "description": "Rising material and transportation costs could impact total substation budget.",
+          "early_warning_indicators": [
+            "Sharp monthly increases in steel/concrete prices",
+            "Currency volatility reports",
+            "Vendor requests for change orders"
+          ],
+          "recommended_monitoring": "Review procurement cost trends monthly and update cost forecasts accordingly."
+        }
+      ],
+      "summary": "Three high-severity risks are currently unmitigated\u2014monsoon flooding, equipment vendor delays, and a shortage of skilled labor\u2014posing major threats to the project budget and schedule. The contingency reserve is below recommended levels, further increasing exposure. Mitigation is feasible but will require prompt investment and focused action to reduce overall risk posture. Proactive engagement is strongly recommended on all fronts."
+    },
+    "metadata": {
+      "agent_name": "Risk Assessment Analyst",
+      "timestamp": "2024-06-22T06:11:53Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-20T09:48:49.087062",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "overall_risk_score": 74,
+      "risk_category_breakdown": {
+        "technical_risks": 3,
+        "schedule_risks": 3,
+        "budget_risks": 2,
+        "safety_risks": 2,
+        "regulatory_risks": 2
+      },
+      "unmitigated_risks": [
+        {
+          "risk_id": "R1",
+          "risk_name": "Monsoon Flooding at Site",
+          "category": "technical",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 25,
+          "description": "Heavy seasonal rains could result in substation site flooding, causing damage and work stoppages.",
+          "current_status": "unmitigated"
+        },
+        {
+          "risk_id": "R2",
+          "risk_name": "Equipment Vendor Delay",
+          "category": "schedule",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 25,
+          "description": "Critical primary equipment shipments may be delayed by supply chain disruptions or vendor performance issues.",
+          "current_status": "unmitigated"
+        },
+        {
+          "risk_id": "R3",
+          "risk_name": "Skilled Labor Shortage",
+          "category": "technical",
+          "probability": "high",
+          "impact": "high",
+          "exposure_value": 24,
+          "description": "Difficulty sourcing experienced technicians and high-voltage specialists could delay installation and commissioning.",
+          "current_status": "unmitigated"
+        }
+      ],
+      "top_risks": [
+        {
+          "risk_name": "Monsoon Flooding at Site",
+          "severity": "critical",
+          "potential_cost_impact": 1200000,
+          "potential_schedule_impact_days": 45,
+          "likelihood_percentage": 70
+        },
+        {
+          "risk_name": "Equipment Vendor Delay",
+          "severity": "high",
+          "potential_cost_impact": 900000,
+          "potential_schedule_impact_days": 60,
+          "likelihood_percentage": 65
+        },
+        {
+          "risk_name": "Skilled Labor Shortage",
+          "severity": "high",
+          "potential_cost_impact": 600000,
+          "potential_schedule_impact_days": 30,
+          "likelihood_percentage": 60
+        },
+        {
+          "risk_name": "Regulatory Approval Delay",
+          "severity": "medium",
+          "potential_cost_impact": 250000,
+          "potential_schedule_impact_days": 20,
+          "likelihood_percentage": 40
+        }
+      ],
+      "mitigation_strategies": [
+        {
+          "risk_name": "Monsoon Flooding at Site",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Install temporary drainage and dewatering pumps",
+            "Schedule civil works outside peak monsoon periods",
+            "Construct permanent flood barriers where feasible"
+          ],
+          "estimated_mitigation_cost": 300000,
+          "expected_risk_reduction": "60%",
+          "implementation_timeline": "Immediate (within 1-2 months)"
+        },
+        {
+          "risk_name": "Equipment Vendor Delay",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Negotiate with multiple vendor sources / dual sourcing",
+            "Align contract incentives/penalties for on-time delivery",
+            "Advance ordering of longest lead-time items"
+          ],
+          "estimated_mitigation_cost": 180000,
+          "expected_risk_reduction": "50%",
+          "implementation_timeline": "Within 1 month"
+        },
+        {
+          "risk_name": "Skilled Labor Shortage",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Engage with labor agencies for early recruitment",
+            "Offer project-specific training to upskill local workforce",
+            "Provide retention bonuses for key personnel"
+          ],
+          "estimated_mitigation_cost": 150000,
+          "expected_risk_reduction": "40%",
+          "implementation_timeline": "1-3 months"
+        },
+        {
+          "risk_name": "Regulatory Approval Delay",
+          "strategy": "mitigate",
+          "recommended_actions": [
+            "Early engagement with regulatory agencies",
+            "Allocate specialist resources to manage documentation",
+            "Monitor and expedite outstanding submissions"
+          ],
+          "estimated_mitigation_cost": 40000,
+          "expected_risk_reduction": "30%",
+          "implementation_timeline": "Immediate (continuous monitoring)"
+        },
+        {
+          "risk_name": "Contingency Reserve Shortfall",
+          "strategy": "accept",
+          "recommended_actions": [
+            "Seek management approval to raise contingency to minimum 12%",
+            "Monitor reserves utilization monthly"
+          ],
+          "estimated_mitigation_cost": 0,
+          "expected_risk_reduction": "Would increase budget resilience by 4%",
+          "implementation_timeline": "1 month"
+        }
+      ],
+      "emerging_risks": [
+        {
+          "risk_name": "Inflationary Cost Escalation",
+          "description": "Rising material and transportation costs could impact total substation budget.",
+          "early_warning_indicators": [
+            "Sharp monthly increases in steel/concrete prices",
+            "Currency volatility reports",
+            "Vendor requests for change orders"
+          ],
+          "recommended_monitoring": "Review procurement cost trends monthly and update cost forecasts accordingly."
+        }
+      ],
+      "summary": "Three high-severity risks are currently unmitigated\u2014monsoon flooding, equipment vendor delays, and a shortage of skilled labor\u2014posing major threats to the project budget and schedule. The contingency reserve is below recommended levels, further increasing exposure. Mitigation is feasible but will require prompt investment and focused action to reduce overall risk posture. Proactive engagement is strongly recommended on all fronts."
+    },
+    "metadata": {
+      "agent_name": "Risk Assessment Analyst",
+      "timestamp": "2024-06-22T06:11:53Z"
+    }
+  },
+  "test_passed": true
+}

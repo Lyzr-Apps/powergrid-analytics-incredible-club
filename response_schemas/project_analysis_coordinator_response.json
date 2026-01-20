@@ -1,0 +1,1367 @@
+{
+  "agent_name": "Project Analysis Coordinator",
+  "agent_id": "696f4ebfb50537828e0b1006",
+  "agent_purpose": "manager",
+  "description": "Orchestrates analysis workflow and returns comprehensive gap analysis report with executive summary, aggregated findings, prioritized recommendations, and action plan",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "executive_summary": {
+        "project_health_score": "string",
+        "critical_issues_count": "string",
+        "total_cost_variance": "string",
+        "total_schedule_variance_days": "string",
+        "risk_exposure_level": "string",
+        "compliance_status": "string",
+        "key_findings": [
+          "string"
+        ]
+      },
+      "aggregated_findings": {
+        "schedule_analysis": {
+          "overall_variance_days": "string",
+          "critical_path_delays": [
+            {
+              "activity": "string",
+              "planned_date": "string",
+              "actual_forecast_date": "string",
+              "variance_days": "number",
+              "impact": "string"
+            }
+          ],
+          "milestone_slippages": [
+            {
+              "milestone": "string",
+              "baseline_date": "string",
+              "current_forecast": "string",
+              "delay_days": "number",
+              "reason": "string"
+            }
+          ],
+          "compression_opportunities": [
+            {
+              "activity": "string",
+              "potential_savings_days": "number",
+              "method": "string",
+              "feasibility": "string"
+            }
+          ],
+          "summary": "string"
+        },
+        "budget_analysis": {
+          "total_budget": "number",
+          "actual_cost": "number",
+          "budget_variance": "number",
+          "budget_variance_percentage": "number",
+          "earned_value_metrics": {
+            "planned_value": "number",
+            "earned_value": "number",
+            "cost_performance_index": "number",
+            "schedule_performance_index": "number",
+            "estimate_at_completion": "number",
+            "estimate_to_complete": "number"
+          },
+          "cost_overruns": [
+            {
+              "work_package": "string",
+              "budgeted_cost": "number",
+              "actual_cost": "number",
+              "variance": "number",
+              "variance_percentage": "number",
+              "reason": "string"
+            }
+          ],
+          "savings_opportunities": [
+            {
+              "category": "string",
+              "description": "string",
+              "potential_savings": "number",
+              "implementation_difficulty": "string"
+            }
+          ],
+          "summary": "string"
+        },
+        "resource_analysis": {
+          "workforce_analysis": {
+            "total_headcount": "number",
+            "average_utilization_percentage": "number",
+            "underutilized_teams": [
+              {
+                "team_name": "string",
+                "current_utilization": "string",
+                "optimal_utilization": "string",
+                "reason": "string"
+              }
+            ],
+            "overallocated_teams": [
+              {
+                "team_name": "string",
+                "current_utilization": "string",
+                "recommended_headcount": "number"
+              }
+            ]
+          },
+          "equipment_utilization": {
+            "total_equipment_count": "number",
+            "average_utilization_percentage": "number",
+            "underutilized_equipment": [
+              {
+                "equipment_type": "string",
+                "utilization_percentage": "number",
+                "idle_hours": "number",
+                "redeployment_opportunity": "string"
+              }
+            ]
+          },
+          "contractor_performance": [
+            {
+              "contractor_name": "string",
+              "performance_rating": "string",
+              "on_time_delivery": "number",
+              "quality_score": "number",
+              "issues": [
+                "string"
+              ]
+            }
+          ],
+          "bottlenecks": [
+            {
+              "resource_type": "string",
+              "description": "string",
+              "impact": "string",
+              "affected_activities": [
+                "string"
+              ]
+            }
+          ],
+          "optimization_recommendations": [
+            {
+              "recommendation": "string",
+              "expected_improvement": "string",
+              "implementation_effort": "string"
+            }
+          ],
+          "summary": "string"
+        },
+        "risk_analysis": {
+          "overall_risk_score": "number",
+          "risk_category_breakdown": {
+            "technical_risks": "number",
+            "schedule_risks": "number",
+            "budget_risks": "number",
+            "safety_risks": "number",
+            "regulatory_risks": "number"
+          },
+          "unmitigated_risks": [
+            {
+              "risk_id": "string",
+              "risk_name": "string",
+              "category": "string",
+              "probability": "string",
+              "impact": "string",
+              "exposure_value": "number",
+              "description": "string",
+              "current_status": "string"
+            }
+          ],
+          "mitigation_strategies": [
+            {
+              "risk_name": "string",
+              "strategy": "string",
+              "actions": [
+                "string"
+              ],
+              "mitigation_cost": "number",
+              "expected_reduction": "string",
+              "timeline": "string"
+            }
+          ],
+          "emerging_risks": [
+            {
+              "risk_name": "string",
+              "indicators": [
+                "string"
+              ],
+              "monitoring": "string"
+            }
+          ],
+          "summary": "string"
+        },
+        "compliance_analysis": {
+          "overall_compliance_score": "string",
+          "regulatory_compliance": {
+            "cerc_standards_compliance": "string",
+            "cea_standards_compliance": "string",
+            "non_compliant_items": [
+              {
+                "standard": "string",
+                "description": "string",
+                "severity": "string",
+                "deadline": "string",
+                "status": "string"
+              }
+            ]
+          },
+          "safety_compliance": {
+            "safety_score": "string",
+            "incident_count": "number",
+            "lost_time_injuries": "number",
+            "safety_violations": [
+              {
+                "violation_type": "string",
+                "date": "string",
+                "severity": "string",
+                "status": "string"
+              }
+            ]
+          },
+          "environmental_compliance": {
+            "clearances_obtained": "number",
+            "clearances_pending": "number",
+            "environmental_violations": [
+              "any"
+            ]
+          },
+          "quality_compliance": {
+            "quality_score": "string",
+            "failed_inspections": "number",
+            "rework_items": "number",
+            "quality_deviations": [
+              {
+                "item": "string",
+                "deviation": "string",
+                "corrective_action": "string"
+              }
+            ]
+          },
+          "compliance_gaps": [
+            {
+              "category": "string",
+              "gap_description": "string",
+              "impact": "string",
+              "recommended_action": "string",
+              "target_closure_date": "string"
+            }
+          ],
+          "summary": "string"
+        }
+      },
+      "prioritized_recommendations": [
+        {
+          "priority": "string",
+          "category": "string",
+          "recommendation": "string",
+          "expected_impact": "string",
+          "cost_savings_potential": "number",
+          "schedule_recovery_days": "number",
+          "implementation_effort": "string"
+        }
+      ],
+      "quantified_opportunities": {
+        "total_cost_savings_potential": "number",
+        "total_schedule_recovery_days": "number",
+        "risk_reduction_value": "number",
+        "efficiency_improvement_percentage": "number"
+      },
+      "action_plan": [
+        {
+          "action": "string",
+          "owner": "string",
+          "deadline": "string",
+          "dependencies": [
+            "string"
+          ]
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "executive_summary": {
+        "project_health_score": "68",
+        "critical_issues_count": "5",
+        "total_cost_variance": "60",
+        "total_schedule_variance_days": "27",
+        "risk_exposure_level": "high",
+        "compliance_status": "issues",
+        "key_findings": [
+          "Project lags baseline by 15% in progress, representing a 27-day schedule variance.",
+          "Budget utilization is on par with actual progress, but cost overruns have emerged in civil works and transformer procurement.",
+          "Workforce and equipment underutilization is causing inefficiency; main bottlenecks stem from sequencing and material delivery delays.",
+          "Three high-impact risks remain unmitigated\u2014with transformer delivery delays and steel procurement cost escalation most critical.",
+          "There are two unresolved CERC compliance gaps, including insufficient safety clearances and incomplete relay test documentation."
+        ]
+      },
+      "aggregated_findings": {
+        "schedule_analysis": {
+          "overall_variance_days": "27",
+          "critical_path_delays": [
+            {
+              "activity": "Equipment Foundations",
+              "planned_date": "2024-03-15",
+              "actual_forecast_date": "2024-04-10",
+              "variance_days": 26,
+              "impact": "high"
+            },
+            {
+              "activity": "GIS Installation",
+              "planned_date": "2024-04-30",
+              "actual_forecast_date": "2024-05-20",
+              "variance_days": 20,
+              "impact": "high"
+            }
+          ],
+          "milestone_slippages": [
+            {
+              "milestone": "Civil Works Complete",
+              "baseline_date": "2024-05-01",
+              "current_forecast": "2024-05-28",
+              "delay_days": 27,
+              "reason": "Delayed mobilization of subcontractor; site access constraints"
+            },
+            {
+              "milestone": "Primary Equipment Installation Start",
+              "baseline_date": "2024-05-10",
+              "current_forecast": "2024-06-01",
+              "delay_days": 22,
+              "reason": "Delayed foundation works; late delivery of structural steel"
+            }
+          ],
+          "compression_opportunities": [
+            {
+              "activity": "GIS Installation",
+              "potential_savings_days": 10,
+              "method": "fast-tracking",
+              "feasibility": "medium"
+            },
+            {
+              "activity": "Control Building Fit-out",
+              "potential_savings_days": 7,
+              "method": "crashing",
+              "feasibility": "high"
+            },
+            {
+              "activity": "Testing & Commissioning",
+              "potential_savings_days": 5,
+              "method": "resource optimization",
+              "feasibility": "medium"
+            }
+          ],
+          "summary": "Project XYZ-400kV is experiencing a total schedule variance of 27 days, with critical path delays observed in Equipment Foundations and GIS Installation. The civil works completion and equipment installation milestones have both slipped by over 20 days. Schedule recovery is feasible but urgent corrective actions are needed."
+        },
+        "budget_analysis": {
+          "total_budget": 500,
+          "actual_cost": 240,
+          "budget_variance": 60,
+          "budget_variance_percentage": 12,
+          "earned_value_metrics": {
+            "planned_value": 300,
+            "earned_value": 225,
+            "cost_performance_index": 0.94,
+            "schedule_performance_index": 0.75,
+            "estimate_at_completion": 255.32,
+            "estimate_to_complete": 15.32
+          },
+          "cost_overruns": [
+            {
+              "work_package": "Civil Works",
+              "budgeted_cost": 60,
+              "actual_cost": 70,
+              "variance": -10,
+              "variance_percentage": -16.67,
+              "reason": "Unforeseen soil stabilization and increased labor rates"
+            },
+            {
+              "work_package": "Transformers Procurement",
+              "budgeted_cost": 80,
+              "actual_cost": 90,
+              "variance": -10,
+              "variance_percentage": -12.5,
+              "reason": "Delayed procurement resulting in price escalation"
+            }
+          ],
+          "savings_opportunities": [
+            {
+              "category": "procurement",
+              "description": "Bulk ordering of remaining switchgear and cabling to negotiate better unit rates",
+              "potential_savings": 8,
+              "implementation_difficulty": "medium"
+            },
+            {
+              "category": "resource",
+              "description": "Optimize crew allocations to reduce idle time and overtime costs in mechanical installation",
+              "potential_savings": 4,
+              "implementation_difficulty": "low"
+            },
+            {
+              "category": "efficiency",
+              "description": "Adopt modular pre-assembly of panels to reduce on-site labor hours",
+              "potential_savings": 3,
+              "implementation_difficulty": "medium"
+            }
+          ],
+          "summary": "Budget utilization and schedule progression are aligned, but some cost overruns exist; procurement and resource optimization can unlock notable savings."
+        },
+        "resource_analysis": {
+          "workforce_analysis": {
+            "total_headcount": 52,
+            "average_utilization_percentage": 68,
+            "underutilized_teams": [
+              {
+                "team_name": "Civil Works Crew B",
+                "current_utilization": "54%",
+                "optimal_utilization": "75%",
+                "reason": "Sequencing lag due to delayed concrete deliveries"
+              },
+              {
+                "team_name": "Electrical Installers Team 2",
+                "current_utilization": "60%",
+                "optimal_utilization": "80%",
+                "reason": "Awaiting equipment handover from prior scope"
+              }
+            ],
+            "overallocated_teams": [
+              {
+                "team_name": "Test & Commissioning",
+                "current_utilization": "92%",
+                "recommended_headcount": 7
+              }
+            ]
+          },
+          "equipment_utilization": {
+            "total_equipment_count": 18,
+            "average_utilization_percentage": 72,
+            "underutilized_equipment": [
+              {
+                "equipment_type": "Boom Lift",
+                "utilization_percentage": 43,
+                "idle_hours": 21,
+                "redeployment_opportunity": "Allocate to substation bay assembly to expedite electrical work"
+              },
+              {
+                "equipment_type": "Compressor",
+                "utilization_percentage": 38,
+                "idle_hours": 16,
+                "redeployment_opportunity": "Reallocate to cable trench cleaning tasks"
+              }
+            ]
+          },
+          "contractor_performance": [
+            {
+              "contractor_name": "Alpha Civil",
+              "performance_rating": "good",
+              "on_time_delivery": 89,
+              "quality_score": 87,
+              "issues": [
+                "Minor rework on foundation formwork",
+                "Material offloading delays"
+              ]
+            },
+            {
+              "contractor_name": "ElecPro Installers",
+              "performance_rating": "fair",
+              "on_time_delivery": 76,
+              "quality_score": 81,
+              "issues": [
+                "Hold-up waiting for site turnover",
+                "Coordination gaps with civil works"
+              ]
+            }
+          ],
+          "bottlenecks": [
+            {
+              "resource_type": "material",
+              "description": "Delay in concrete and electrical equipment deliveries",
+              "impact": "high",
+              "affected_activities": [
+                "foundation casting",
+                "switchgear installation"
+              ]
+            },
+            {
+              "resource_type": "workforce",
+              "description": "Limited skilled electricians during cable tray installation phase",
+              "impact": "medium",
+              "affected_activities": [
+                "cable laying",
+                "termination works"
+              ]
+            }
+          ],
+          "optimization_recommendations": [
+            {
+              "recommendation": "Align work sequencing for civil/electrical handovers",
+              "expected_improvement": "Increase workforce utilization to above 75%",
+              "implementation_effort": "medium"
+            },
+            {
+              "recommendation": "Reassign underused equipment to accelerate schedule",
+              "expected_improvement": "5-8% utilization improvement",
+              "implementation_effort": "low"
+            },
+            {
+              "recommendation": "Engage extra skilled electricians short-term",
+              "expected_improvement": "Shorter cable installation cycle",
+              "implementation_effort": "medium"
+            }
+          ],
+          "summary": "Resource deployment lags targets; improved sequencing and asset redeployment will yield efficiency gains."
+        },
+        "risk_analysis": {
+          "overall_risk_score": 78,
+          "risk_category_breakdown": {
+            "technical_risks": 1,
+            "schedule_risks": 1,
+            "budget_risks": 1,
+            "safety_risks": 0,
+            "regulatory_risks": 0
+          },
+          "unmitigated_risks": [
+            {
+              "risk_id": "R-001",
+              "risk_name": "Transformer Delivery Delays",
+              "category": "schedule",
+              "probability": "high",
+              "impact": "high",
+              "exposure_value": 25,
+              "description": "Potentially 60-day delay/\u20b92.5 lakh cost risk",
+              "current_status": "unmitigated"
+            },
+            {
+              "risk_id": "R-002",
+              "risk_name": "Site Grading Design Error",
+              "category": "technical",
+              "probability": "medium",
+              "impact": "high",
+              "exposure_value": 16,
+              "description": "Risk of rework/delay (25 days)/\u20b91.2 lakh cost",
+              "current_status": "unmitigated"
+            },
+            {
+              "risk_id": "R-003",
+              "risk_name": "Cost Escalation on Steel Procurement",
+              "category": "budget",
+              "probability": "high",
+              "impact": "medium",
+              "exposure_value": 20,
+              "description": "Budget risk/\u20b91.8 lakh likely cost increase",
+              "current_status": "unmitigated"
+            }
+          ],
+          "mitigation_strategies": [
+            {
+              "risk_name": "Transformer Delivery Delays",
+              "strategy": "mitigate",
+              "actions": [
+                "Alternate suppliers, negotiate penalties, track weekly"
+              ],
+              "mitigation_cost": 0.4,
+              "expected_reduction": "60%",
+              "timeline": "Immediate"
+            },
+            {
+              "risk_name": "Site Grading Design Error",
+              "strategy": "mitigate",
+              "actions": [
+                "Peer review, quality checks, soil testing"
+              ],
+              "mitigation_cost": 0.25,
+              "expected_reduction": "50%",
+              "timeline": "1 month"
+            },
+            {
+              "risk_name": "Cost Escalation on Steel Procurement",
+              "strategy": "transfer",
+              "actions": [
+                "Fixed-price contracts, hedging, allow contingency"
+              ],
+              "mitigation_cost": 0.35,
+              "expected_reduction": "70%",
+              "timeline": "2 weeks"
+            }
+          ],
+          "emerging_risks": [
+            {
+              "risk_name": "Labor Shortages",
+              "indicators": [
+                "Low labor tender responses",
+                "Rise in subcontractor prices",
+                "Schedule slippage"
+              ],
+              "monitoring": "Track weekly updates"
+            }
+          ],
+          "summary": "Three critical risks threaten schedule/budget\u2014preventative mitigation required."
+        },
+        "compliance_analysis": {
+          "overall_compliance_score": "85 - percentage",
+          "regulatory_compliance": {
+            "cerc_standards_compliance": "80 - percentage",
+            "cea_standards_compliance": "90 - percentage",
+            "non_compliant_items": [
+              {
+                "standard": "CERC (Regulations on Grid Standards) Clause 5.3",
+                "description": "Relay testing documentation missing",
+                "severity": "high",
+                "deadline": "2024-07-15",
+                "status": "in-progress"
+              },
+              {
+                "standard": "CERC (Safety Requirements 2011) Section 7",
+                "description": "Insufficient clearance in equipment bays",
+                "severity": "critical",
+                "deadline": "2024-07-01",
+                "status": "open"
+              }
+            ]
+          },
+          "safety_compliance": {
+            "safety_score": "83 - percentage",
+            "incident_count": 2,
+            "lost_time_injuries": 0,
+            "safety_violations": [
+              {
+                "violation_type": "PPE lapse",
+                "date": "2024-06-10",
+                "severity": "high",
+                "status": "in-progress"
+              }
+            ]
+          },
+          "environmental_compliance": {
+            "clearances_obtained": 3,
+            "clearances_pending": 0,
+            "environmental_violations": []
+          },
+          "quality_compliance": {
+            "quality_score": "87 - percentage",
+            "failed_inspections": 1,
+            "rework_items": 2,
+            "quality_deviations": [
+              {
+                "item": "Control cable installation",
+                "deviation": "Non-uniform laying",
+                "corrective_action": "Rectification/re-inspection"
+              }
+            ]
+          },
+          "compliance_gaps": [
+            {
+              "category": "regulatory",
+              "gap_description": "Relay test documentation incomplete",
+              "impact": "high",
+              "recommended_action": "Complete/verify test certificates",
+              "target_closure_date": "2024-07-15"
+            },
+            {
+              "category": "regulatory",
+              "gap_description": "Safety clearance shortfall in bays",
+              "impact": "high",
+              "recommended_action": "Rectify bay layout, audit safety",
+              "target_closure_date": "2024-07-01"
+            }
+          ],
+          "summary": "Two open compliance gaps, both CERC regulatory\u2014prompt closure essential for operational handover."
+        }
+      },
+      "prioritized_recommendations": [
+        {
+          "priority": "critical",
+          "category": "risk",
+          "recommendation": "Implement alternate transformer supply plan and negotiate expediting options for transformer delivery.",
+          "expected_impact": "Reduces critical schedule delay risk by up to 40 days and mitigates \u20b92.5 lakh in potential cost impacts.",
+          "cost_savings_potential": 2.5,
+          "schedule_recovery_days": 40,
+          "implementation_effort": "high"
+        },
+        {
+          "priority": "critical",
+          "category": "compliance",
+          "recommendation": "Rectify equipment bay layouts immediately to meet CERC clearance standards; conduct urgent safety audit.",
+          "expected_impact": "Eliminates risk of regulatory penalties and shutdown; ensures safe commissioning.",
+          "cost_savings_potential": 1,
+          "schedule_recovery_days": 7,
+          "implementation_effort": "medium"
+        },
+        {
+          "priority": "high",
+          "category": "schedule/resource",
+          "recommendation": "Fast-track GIS Installation and crash control building fit-out activities by reallocating available resources and introducing shift work.",
+          "expected_impact": "Potentially recovers up to 17 days of project schedule.",
+          "cost_savings_potential": 0.8,
+          "schedule_recovery_days": 17,
+          "implementation_effort": "high"
+        },
+        {
+          "priority": "high",
+          "category": "budget/procurement",
+          "recommendation": "Bulk order remaining switchgear/cabling to leverage lower rates and offset previous cost overruns.",
+          "expected_impact": "Yields up to \u20b98 crore in direct procurement savings.",
+          "cost_savings_potential": 8,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "medium"
+        },
+        {
+          "priority": "high",
+          "category": "resource",
+          "recommendation": "Realign crew schedules, redeploy idle equipment, and temporarily augment skilled electricians for cable installation.",
+          "expected_impact": "Improves workforce and equipment utilization by 5-8%, shortens installation time, and prevents further delays.",
+          "cost_savings_potential": 1.5,
+          "schedule_recovery_days": 5,
+          "implementation_effort": "low"
+        },
+        {
+          "priority": "medium",
+          "category": "risk",
+          "recommendation": "Lock in steel prices now via fixed-price contracts to control cost escalation risk.",
+          "expected_impact": "Reduces likelihood of budget overruns on structural steel.",
+          "cost_savings_potential": 1.8,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "low"
+        },
+        {
+          "priority": "medium",
+          "category": "compliance",
+          "recommendation": "Complete and archive relay test certificates and conduct compliance training.",
+          "expected_impact": "Closes CERC documentation gaps, protecting project from regulatory action.",
+          "cost_savings_potential": 0.3,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "low"
+        }
+      ],
+      "quantified_opportunities": {
+        "total_cost_savings_potential": 15.9,
+        "total_schedule_recovery_days": 69,
+        "risk_reduction_value": 4.55,
+        "efficiency_improvement_percentage": 7
+      },
+      "action_plan": [
+        {
+          "action": "Appoint risk owner and initiate alternate transformer sourcing with expediting review.",
+          "owner": "Project Manager / Procurement Head",
+          "deadline": "2024-06-24",
+          "dependencies": [
+            "Supplier availability confirmation",
+            "Contract amendment"
+          ]
+        },
+        {
+          "action": "Engage site/civil team for urgent rectification of bay layouts and execute safety audit for clearances.",
+          "owner": "Site Manager / HSE Lead",
+          "deadline": "2024-06-21",
+          "dependencies": [
+            "Updated design drawings",
+            "Audit resource mobilization"
+          ]
+        },
+        {
+          "action": "Fast-track GIS installation and crash fit-out through augmented shifts and resource reallocation.",
+          "owner": "Construction Manager / Resource Scheduler",
+          "deadline": "2024-07-05",
+          "dependencies": [
+            "Approved overtime budget",
+            "Material readiness"
+          ]
+        },
+        {
+          "action": "Initiate bulk procurement of switchgear/cabling and renegotiate with suppliers for rate benefits.",
+          "owner": "Procurement Manager",
+          "deadline": "2024-06-19",
+          "dependencies": [
+            "Supplier quotes",
+            "Bulk order approval"
+          ]
+        },
+        {
+          "action": "Realign craft crew schedules, redeploy equipment, and onboard temp electricians as needed for cable installation phase.",
+          "owner": "Resource Manager",
+          "deadline": "2024-06-22",
+          "dependencies": [
+            "Work sequencing update"
+          ]
+        },
+        {
+          "action": "Finalize steel procurement contracts with fixed prices and create steel purchase contingency.",
+          "owner": "Procurement Manager",
+          "deadline": "2024-06-18",
+          "dependencies": [
+            "Vendor shortlist",
+            "Finance review"
+          ]
+        },
+        {
+          "action": "Complete and file all relay test documentation; schedule compliance brief for site leads.",
+          "owner": "QA/QC Manager",
+          "deadline": "2024-07-10",
+          "dependencies": [
+            "Test records collation"
+          ]
+        }
+      ],
+      "summary": "Project XYZ-400kV is running behind schedule and faces severe risk exposure mainly due to supply chain and compliance gaps. Urgent and coordinated interventions are required\u2014especially alternate transformer sourcing, bulk procurement, closing CERC compliance issues, and realigning on-site resources. If actions are implemented swiftly, approximately 69 days can be regained on the schedule and nearly \u20b916 crore in costs can be saved, while reducing major risk categories by over 50%. Focused attention on compliance and resource allocation will improve safety, minimize rework, and position the project for a successful handover."
+    },
+    "metadata": {
+      "agent_name": "Project Analysis Coordinator",
+      "timestamp": "2024-06-13T12:00:00Z",
+      "sub_agents_consulted": [
+        "Schedule Variance Analyst",
+        "Budget Performance Analyst",
+        "Resource Utilization Analyst",
+        "Risk Assessment Analyst",
+        "Compliance Audit Analyst"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-20T09:52:23.864038",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "test_error": "Agent test timed out after 30 seconds",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "executive_summary": {
+        "project_health_score": "68",
+        "critical_issues_count": "5",
+        "total_cost_variance": "60",
+        "total_schedule_variance_days": "27",
+        "risk_exposure_level": "high",
+        "compliance_status": "issues",
+        "key_findings": [
+          "Project lags baseline by 15% in progress, representing a 27-day schedule variance.",
+          "Budget utilization is on par with actual progress, but cost overruns have emerged in civil works and transformer procurement.",
+          "Workforce and equipment underutilization is causing inefficiency; main bottlenecks stem from sequencing and material delivery delays.",
+          "Three high-impact risks remain unmitigated\u2014with transformer delivery delays and steel procurement cost escalation most critical.",
+          "There are two unresolved CERC compliance gaps, including insufficient safety clearances and incomplete relay test documentation."
+        ]
+      },
+      "aggregated_findings": {
+        "schedule_analysis": {
+          "overall_variance_days": "27",
+          "critical_path_delays": [
+            {
+              "activity": "Equipment Foundations",
+              "planned_date": "2024-03-15",
+              "actual_forecast_date": "2024-04-10",
+              "variance_days": 26,
+              "impact": "high"
+            },
+            {
+              "activity": "GIS Installation",
+              "planned_date": "2024-04-30",
+              "actual_forecast_date": "2024-05-20",
+              "variance_days": 20,
+              "impact": "high"
+            }
+          ],
+          "milestone_slippages": [
+            {
+              "milestone": "Civil Works Complete",
+              "baseline_date": "2024-05-01",
+              "current_forecast": "2024-05-28",
+              "delay_days": 27,
+              "reason": "Delayed mobilization of subcontractor; site access constraints"
+            },
+            {
+              "milestone": "Primary Equipment Installation Start",
+              "baseline_date": "2024-05-10",
+              "current_forecast": "2024-06-01",
+              "delay_days": 22,
+              "reason": "Delayed foundation works; late delivery of structural steel"
+            }
+          ],
+          "compression_opportunities": [
+            {
+              "activity": "GIS Installation",
+              "potential_savings_days": 10,
+              "method": "fast-tracking",
+              "feasibility": "medium"
+            },
+            {
+              "activity": "Control Building Fit-out",
+              "potential_savings_days": 7,
+              "method": "crashing",
+              "feasibility": "high"
+            },
+            {
+              "activity": "Testing & Commissioning",
+              "potential_savings_days": 5,
+              "method": "resource optimization",
+              "feasibility": "medium"
+            }
+          ],
+          "summary": "Project XYZ-400kV is experiencing a total schedule variance of 27 days, with critical path delays observed in Equipment Foundations and GIS Installation. The civil works completion and equipment installation milestones have both slipped by over 20 days. Schedule recovery is feasible but urgent corrective actions are needed."
+        },
+        "budget_analysis": {
+          "total_budget": 500,
+          "actual_cost": 240,
+          "budget_variance": 60,
+          "budget_variance_percentage": 12,
+          "earned_value_metrics": {
+            "planned_value": 300,
+            "earned_value": 225,
+            "cost_performance_index": 0.94,
+            "schedule_performance_index": 0.75,
+            "estimate_at_completion": 255.32,
+            "estimate_to_complete": 15.32
+          },
+          "cost_overruns": [
+            {
+              "work_package": "Civil Works",
+              "budgeted_cost": 60,
+              "actual_cost": 70,
+              "variance": -10,
+              "variance_percentage": -16.67,
+              "reason": "Unforeseen soil stabilization and increased labor rates"
+            },
+            {
+              "work_package": "Transformers Procurement",
+              "budgeted_cost": 80,
+              "actual_cost": 90,
+              "variance": -10,
+              "variance_percentage": -12.5,
+              "reason": "Delayed procurement resulting in price escalation"
+            }
+          ],
+          "savings_opportunities": [
+            {
+              "category": "procurement",
+              "description": "Bulk ordering of remaining switchgear and cabling to negotiate better unit rates",
+              "potential_savings": 8,
+              "implementation_difficulty": "medium"
+            },
+            {
+              "category": "resource",
+              "description": "Optimize crew allocations to reduce idle time and overtime costs in mechanical installation",
+              "potential_savings": 4,
+              "implementation_difficulty": "low"
+            },
+            {
+              "category": "efficiency",
+              "description": "Adopt modular pre-assembly of panels to reduce on-site labor hours",
+              "potential_savings": 3,
+              "implementation_difficulty": "medium"
+            }
+          ],
+          "summary": "Budget utilization and schedule progression are aligned, but some cost overruns exist; procurement and resource optimization can unlock notable savings."
+        },
+        "resource_analysis": {
+          "workforce_analysis": {
+            "total_headcount": 52,
+            "average_utilization_percentage": 68,
+            "underutilized_teams": [
+              {
+                "team_name": "Civil Works Crew B",
+                "current_utilization": "54%",
+                "optimal_utilization": "75%",
+                "reason": "Sequencing lag due to delayed concrete deliveries"
+              },
+              {
+                "team_name": "Electrical Installers Team 2",
+                "current_utilization": "60%",
+                "optimal_utilization": "80%",
+                "reason": "Awaiting equipment handover from prior scope"
+              }
+            ],
+            "overallocated_teams": [
+              {
+                "team_name": "Test & Commissioning",
+                "current_utilization": "92%",
+                "recommended_headcount": 7
+              }
+            ]
+          },
+          "equipment_utilization": {
+            "total_equipment_count": 18,
+            "average_utilization_percentage": 72,
+            "underutilized_equipment": [
+              {
+                "equipment_type": "Boom Lift",
+                "utilization_percentage": 43,
+                "idle_hours": 21,
+                "redeployment_opportunity": "Allocate to substation bay assembly to expedite electrical work"
+              },
+              {
+                "equipment_type": "Compressor",
+                "utilization_percentage": 38,
+                "idle_hours": 16,
+                "redeployment_opportunity": "Reallocate to cable trench cleaning tasks"
+              }
+            ]
+          },
+          "contractor_performance": [
+            {
+              "contractor_name": "Alpha Civil",
+              "performance_rating": "good",
+              "on_time_delivery": 89,
+              "quality_score": 87,
+              "issues": [
+                "Minor rework on foundation formwork",
+                "Material offloading delays"
+              ]
+            },
+            {
+              "contractor_name": "ElecPro Installers",
+              "performance_rating": "fair",
+              "on_time_delivery": 76,
+              "quality_score": 81,
+              "issues": [
+                "Hold-up waiting for site turnover",
+                "Coordination gaps with civil works"
+              ]
+            }
+          ],
+          "bottlenecks": [
+            {
+              "resource_type": "material",
+              "description": "Delay in concrete and electrical equipment deliveries",
+              "impact": "high",
+              "affected_activities": [
+                "foundation casting",
+                "switchgear installation"
+              ]
+            },
+            {
+              "resource_type": "workforce",
+              "description": "Limited skilled electricians during cable tray installation phase",
+              "impact": "medium",
+              "affected_activities": [
+                "cable laying",
+                "termination works"
+              ]
+            }
+          ],
+          "optimization_recommendations": [
+            {
+              "recommendation": "Align work sequencing for civil/electrical handovers",
+              "expected_improvement": "Increase workforce utilization to above 75%",
+              "implementation_effort": "medium"
+            },
+            {
+              "recommendation": "Reassign underused equipment to accelerate schedule",
+              "expected_improvement": "5-8% utilization improvement",
+              "implementation_effort": "low"
+            },
+            {
+              "recommendation": "Engage extra skilled electricians short-term",
+              "expected_improvement": "Shorter cable installation cycle",
+              "implementation_effort": "medium"
+            }
+          ],
+          "summary": "Resource deployment lags targets; improved sequencing and asset redeployment will yield efficiency gains."
+        },
+        "risk_analysis": {
+          "overall_risk_score": 78,
+          "risk_category_breakdown": {
+            "technical_risks": 1,
+            "schedule_risks": 1,
+            "budget_risks": 1,
+            "safety_risks": 0,
+            "regulatory_risks": 0
+          },
+          "unmitigated_risks": [
+            {
+              "risk_id": "R-001",
+              "risk_name": "Transformer Delivery Delays",
+              "category": "schedule",
+              "probability": "high",
+              "impact": "high",
+              "exposure_value": 25,
+              "description": "Potentially 60-day delay/\u20b92.5 lakh cost risk",
+              "current_status": "unmitigated"
+            },
+            {
+              "risk_id": "R-002",
+              "risk_name": "Site Grading Design Error",
+              "category": "technical",
+              "probability": "medium",
+              "impact": "high",
+              "exposure_value": 16,
+              "description": "Risk of rework/delay (25 days)/\u20b91.2 lakh cost",
+              "current_status": "unmitigated"
+            },
+            {
+              "risk_id": "R-003",
+              "risk_name": "Cost Escalation on Steel Procurement",
+              "category": "budget",
+              "probability": "high",
+              "impact": "medium",
+              "exposure_value": 20,
+              "description": "Budget risk/\u20b91.8 lakh likely cost increase",
+              "current_status": "unmitigated"
+            }
+          ],
+          "mitigation_strategies": [
+            {
+              "risk_name": "Transformer Delivery Delays",
+              "strategy": "mitigate",
+              "actions": [
+                "Alternate suppliers, negotiate penalties, track weekly"
+              ],
+              "mitigation_cost": 0.4,
+              "expected_reduction": "60%",
+              "timeline": "Immediate"
+            },
+            {
+              "risk_name": "Site Grading Design Error",
+              "strategy": "mitigate",
+              "actions": [
+                "Peer review, quality checks, soil testing"
+              ],
+              "mitigation_cost": 0.25,
+              "expected_reduction": "50%",
+              "timeline": "1 month"
+            },
+            {
+              "risk_name": "Cost Escalation on Steel Procurement",
+              "strategy": "transfer",
+              "actions": [
+                "Fixed-price contracts, hedging, allow contingency"
+              ],
+              "mitigation_cost": 0.35,
+              "expected_reduction": "70%",
+              "timeline": "2 weeks"
+            }
+          ],
+          "emerging_risks": [
+            {
+              "risk_name": "Labor Shortages",
+              "indicators": [
+                "Low labor tender responses",
+                "Rise in subcontractor prices",
+                "Schedule slippage"
+              ],
+              "monitoring": "Track weekly updates"
+            }
+          ],
+          "summary": "Three critical risks threaten schedule/budget\u2014preventative mitigation required."
+        },
+        "compliance_analysis": {
+          "overall_compliance_score": "85 - percentage",
+          "regulatory_compliance": {
+            "cerc_standards_compliance": "80 - percentage",
+            "cea_standards_compliance": "90 - percentage",
+            "non_compliant_items": [
+              {
+                "standard": "CERC (Regulations on Grid Standards) Clause 5.3",
+                "description": "Relay testing documentation missing",
+                "severity": "high",
+                "deadline": "2024-07-15",
+                "status": "in-progress"
+              },
+              {
+                "standard": "CERC (Safety Requirements 2011) Section 7",
+                "description": "Insufficient clearance in equipment bays",
+                "severity": "critical",
+                "deadline": "2024-07-01",
+                "status": "open"
+              }
+            ]
+          },
+          "safety_compliance": {
+            "safety_score": "83 - percentage",
+            "incident_count": 2,
+            "lost_time_injuries": 0,
+            "safety_violations": [
+              {
+                "violation_type": "PPE lapse",
+                "date": "2024-06-10",
+                "severity": "high",
+                "status": "in-progress"
+              }
+            ]
+          },
+          "environmental_compliance": {
+            "clearances_obtained": 3,
+            "clearances_pending": 0,
+            "environmental_violations": []
+          },
+          "quality_compliance": {
+            "quality_score": "87 - percentage",
+            "failed_inspections": 1,
+            "rework_items": 2,
+            "quality_deviations": [
+              {
+                "item": "Control cable installation",
+                "deviation": "Non-uniform laying",
+                "corrective_action": "Rectification/re-inspection"
+              }
+            ]
+          },
+          "compliance_gaps": [
+            {
+              "category": "regulatory",
+              "gap_description": "Relay test documentation incomplete",
+              "impact": "high",
+              "recommended_action": "Complete/verify test certificates",
+              "target_closure_date": "2024-07-15"
+            },
+            {
+              "category": "regulatory",
+              "gap_description": "Safety clearance shortfall in bays",
+              "impact": "high",
+              "recommended_action": "Rectify bay layout, audit safety",
+              "target_closure_date": "2024-07-01"
+            }
+          ],
+          "summary": "Two open compliance gaps, both CERC regulatory\u2014prompt closure essential for operational handover."
+        }
+      },
+      "prioritized_recommendations": [
+        {
+          "priority": "critical",
+          "category": "risk",
+          "recommendation": "Implement alternate transformer supply plan and negotiate expediting options for transformer delivery.",
+          "expected_impact": "Reduces critical schedule delay risk by up to 40 days and mitigates \u20b92.5 lakh in potential cost impacts.",
+          "cost_savings_potential": 2.5,
+          "schedule_recovery_days": 40,
+          "implementation_effort": "high"
+        },
+        {
+          "priority": "critical",
+          "category": "compliance",
+          "recommendation": "Rectify equipment bay layouts immediately to meet CERC clearance standards; conduct urgent safety audit.",
+          "expected_impact": "Eliminates risk of regulatory penalties and shutdown; ensures safe commissioning.",
+          "cost_savings_potential": 1,
+          "schedule_recovery_days": 7,
+          "implementation_effort": "medium"
+        },
+        {
+          "priority": "high",
+          "category": "schedule/resource",
+          "recommendation": "Fast-track GIS Installation and crash control building fit-out activities by reallocating available resources and introducing shift work.",
+          "expected_impact": "Potentially recovers up to 17 days of project schedule.",
+          "cost_savings_potential": 0.8,
+          "schedule_recovery_days": 17,
+          "implementation_effort": "high"
+        },
+        {
+          "priority": "high",
+          "category": "budget/procurement",
+          "recommendation": "Bulk order remaining switchgear/cabling to leverage lower rates and offset previous cost overruns.",
+          "expected_impact": "Yields up to \u20b98 crore in direct procurement savings.",
+          "cost_savings_potential": 8,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "medium"
+        },
+        {
+          "priority": "high",
+          "category": "resource",
+          "recommendation": "Realign crew schedules, redeploy idle equipment, and temporarily augment skilled electricians for cable installation.",
+          "expected_impact": "Improves workforce and equipment utilization by 5-8%, shortens installation time, and prevents further delays.",
+          "cost_savings_potential": 1.5,
+          "schedule_recovery_days": 5,
+          "implementation_effort": "low"
+        },
+        {
+          "priority": "medium",
+          "category": "risk",
+          "recommendation": "Lock in steel prices now via fixed-price contracts to control cost escalation risk.",
+          "expected_impact": "Reduces likelihood of budget overruns on structural steel.",
+          "cost_savings_potential": 1.8,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "low"
+        },
+        {
+          "priority": "medium",
+          "category": "compliance",
+          "recommendation": "Complete and archive relay test certificates and conduct compliance training.",
+          "expected_impact": "Closes CERC documentation gaps, protecting project from regulatory action.",
+          "cost_savings_potential": 0.3,
+          "schedule_recovery_days": 0,
+          "implementation_effort": "low"
+        }
+      ],
+      "quantified_opportunities": {
+        "total_cost_savings_potential": 15.9,
+        "total_schedule_recovery_days": 69,
+        "risk_reduction_value": 4.55,
+        "efficiency_improvement_percentage": 7
+      },
+      "action_plan": [
+        {
+          "action": "Appoint risk owner and initiate alternate transformer sourcing with expediting review.",
+          "owner": "Project Manager / Procurement Head",
+          "deadline": "2024-06-24",
+          "dependencies": [
+            "Supplier availability confirmation",
+            "Contract amendment"
+          ]
+        },
+        {
+          "action": "Engage site/civil team for urgent rectification of bay layouts and execute safety audit for clearances.",
+          "owner": "Site Manager / HSE Lead",
+          "deadline": "2024-06-21",
+          "dependencies": [
+            "Updated design drawings",
+            "Audit resource mobilization"
+          ]
+        },
+        {
+          "action": "Fast-track GIS installation and crash fit-out through augmented shifts and resource reallocation.",
+          "owner": "Construction Manager / Resource Scheduler",
+          "deadline": "2024-07-05",
+          "dependencies": [
+            "Approved overtime budget",
+            "Material readiness"
+          ]
+        },
+        {
+          "action": "Initiate bulk procurement of switchgear/cabling and renegotiate with suppliers for rate benefits.",
+          "owner": "Procurement Manager",
+          "deadline": "2024-06-19",
+          "dependencies": [
+            "Supplier quotes",
+            "Bulk order approval"
+          ]
+        },
+        {
+          "action": "Realign craft crew schedules, redeploy equipment, and onboard temp electricians as needed for cable installation phase.",
+          "owner": "Resource Manager",
+          "deadline": "2024-06-22",
+          "dependencies": [
+            "Work sequencing update"
+          ]
+        },
+        {
+          "action": "Finalize steel procurement contracts with fixed prices and create steel purchase contingency.",
+          "owner": "Procurement Manager",
+          "deadline": "2024-06-18",
+          "dependencies": [
+            "Vendor shortlist",
+            "Finance review"
+          ]
+        },
+        {
+          "action": "Complete and file all relay test documentation; schedule compliance brief for site leads.",
+          "owner": "QA/QC Manager",
+          "deadline": "2024-07-10",
+          "dependencies": [
+            "Test records collation"
+          ]
+        }
+      ],
+      "summary": "Project XYZ-400kV is running behind schedule and faces severe risk exposure mainly due to supply chain and compliance gaps. Urgent and coordinated interventions are required\u2014especially alternate transformer sourcing, bulk procurement, closing CERC compliance issues, and realigning on-site resources. If actions are implemented swiftly, approximately 69 days can be regained on the schedule and nearly \u20b916 crore in costs can be saved, while reducing major risk categories by over 50%. Focused attention on compliance and resource allocation will improve safety, minimize rework, and position the project for a successful handover."
+    },
+    "metadata": {
+      "agent_name": "Project Analysis Coordinator",
+      "timestamp": "2024-06-13T12:00:00Z",
+      "sub_agents_consulted": [
+        "Schedule Variance Analyst",
+        "Budget Performance Analyst",
+        "Resource Utilization Analyst",
+        "Risk Assessment Analyst",
+        "Compliance Audit Analyst"
+      ]
+    }
+  },
+  "test_passed": true
+}

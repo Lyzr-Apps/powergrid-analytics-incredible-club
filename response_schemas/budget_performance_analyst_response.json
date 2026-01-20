@@ -1,0 +1,130 @@
+{
+  "agent_name": "Budget Performance Analyst",
+  "agent_id": "696f4e1c3bd35d7a6606b4f0",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes budget performance and returns cost variances, earned value metrics, cost overruns, and savings opportunities",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "total_budget": "number",
+      "actual_cost": "number",
+      "budget_variance": "number",
+      "budget_variance_percentage": "number",
+      "earned_value_metrics": {
+        "planned_value": "number",
+        "earned_value": "number",
+        "cost_performance_index": "number",
+        "schedule_performance_index": "number",
+        "estimate_at_completion": "number",
+        "estimate_to_complete": "number"
+      },
+      "cost_overruns": [
+        {
+          "work_package": "string",
+          "budgeted_cost": "number",
+          "actual_cost": "number",
+          "variance": "number",
+          "variance_percentage": "number",
+          "reason": "string"
+        }
+      ],
+      "savings_opportunities": [
+        {
+          "category": "string",
+          "description": "string",
+          "potential_savings": "number",
+          "implementation_difficulty": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "total_budget": 500,
+      "actual_cost": 240,
+      "budget_variance": 60,
+      "budget_variance_percentage": 12,
+      "earned_value_metrics": {
+        "planned_value": 300,
+        "earned_value": 225,
+        "cost_performance_index": 0.94,
+        "schedule_performance_index": 0.75,
+        "estimate_at_completion": 533.33,
+        "estimate_to_complete": 293.33
+      },
+      "cost_overruns": [
+        {
+          "work_package": "Civil Work",
+          "budgeted_cost": 60,
+          "actual_cost": 75,
+          "variance": -15,
+          "variance_percentage": -25,
+          "reason": "Unforeseen site conditions and increased material costs"
+        }
+      ],
+      "savings_opportunities": [
+        {
+          "category": "procurement",
+          "description": "Negotiation and strategic sourcing for substation equipment procurement can result in reduced purchase prices.",
+          "potential_savings": 8,
+          "implementation_difficulty": "medium"
+        }
+      ],
+      "summary": "The project has utilized \u20b9240 crore against a planned value of \u20b9300 crore, with an earned value of \u20b9225 crore, indicating it is both behind schedule (SPI = 0.75) and slightly over budget (CPI = 0.94). While overall spending is currently under the total budget, forecasted end-of-project costs (EAC \u20b9533.33 crore) indicate potential overruns if trends continue. Notable civil work overruns are present, but some of this pressure could be relieved through procurement savings. Proactive cost management and procurement optimization are recommended to mitigate risks and restore financial health."
+    },
+    "metadata": {
+      "agent_name": "Budget Performance Analyst",
+      "timestamp": "2024-06-24T09:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-20T09:48:14.742610",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "total_budget": 500,
+      "actual_cost": 240,
+      "budget_variance": 60,
+      "budget_variance_percentage": 12,
+      "earned_value_metrics": {
+        "planned_value": 300,
+        "earned_value": 225,
+        "cost_performance_index": 0.94,
+        "schedule_performance_index": 0.75,
+        "estimate_at_completion": 533.33,
+        "estimate_to_complete": 293.33
+      },
+      "cost_overruns": [
+        {
+          "work_package": "Civil Work",
+          "budgeted_cost": 60,
+          "actual_cost": 75,
+          "variance": -15,
+          "variance_percentage": -25,
+          "reason": "Unforeseen site conditions and increased material costs"
+        }
+      ],
+      "savings_opportunities": [
+        {
+          "category": "procurement",
+          "description": "Negotiation and strategic sourcing for substation equipment procurement can result in reduced purchase prices.",
+          "potential_savings": 8,
+          "implementation_difficulty": "medium"
+        }
+      ],
+      "summary": "The project has utilized \u20b9240 crore against a planned value of \u20b9300 crore, with an earned value of \u20b9225 crore, indicating it is both behind schedule (SPI = 0.75) and slightly over budget (CPI = 0.94). While overall spending is currently under the total budget, forecasted end-of-project costs (EAC \u20b9533.33 crore) indicate potential overruns if trends continue. Notable civil work overruns are present, but some of this pressure could be relieved through procurement savings. Proactive cost management and procurement optimization are recommended to mitigate risks and restore financial health."
+    },
+    "metadata": {
+      "agent_name": "Budget Performance Analyst",
+      "timestamp": "2024-06-24T09:15:00Z"
+    }
+  },
+  "test_passed": true
+}

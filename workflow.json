@@ -1,0 +1,197 @@
+{
+  "workflow_name": "Powergrid Substation Project Gap Analysis System",
+  "workflow_type": "manager-subagent",
+  "description": "Manager-subagent system for comprehensive gap analysis of power grid substation construction projects with 5 specialized analyst agents",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Project Data Input",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Project Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "696f4ebfb50537828e0b1006",
+      "agent_name": "Project Analysis Coordinator",
+      "position": { "x": 350, "y": 200 }
+    },
+    {
+      "id": "schedule_agent",
+      "type": "Agent",
+      "label": "Schedule Variance Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "696f4dfb3bd35d7a6606b4e4",
+      "agent_name": "Schedule Variance Analyst",
+      "position": { "x": 200, "y": 400 }
+    },
+    {
+      "id": "budget_agent",
+      "type": "Agent",
+      "label": "Budget Performance Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "696f4e1c3bd35d7a6606b4f0",
+      "agent_name": "Budget Performance Analyst",
+      "position": { "x": 350, "y": 400 }
+    },
+    {
+      "id": "resource_agent",
+      "type": "Agent",
+      "label": "Resource Utilization Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "696f4e393bd35d7a6606b50d",
+      "agent_name": "Resource Utilization Analyst",
+      "position": { "x": 500, "y": 400 }
+    },
+    {
+      "id": "risk_agent",
+      "type": "Agent",
+      "label": "Risk Assessment Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "696f4e5db50537828e0b0fb2",
+      "agent_name": "Risk Assessment Analyst",
+      "position": { "x": 650, "y": 400 }
+    },
+    {
+      "id": "compliance_agent",
+      "type": "Agent",
+      "label": "Compliance Audit Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "696f4e8d3bd35d7a6606b558",
+      "agent_name": "Compliance Audit Analyst",
+      "position": { "x": 800, "y": 400 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Gap Analysis Report",
+      "nodeCategory": "end",
+      "position": { "x": 500, "y": 600 }
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "manager_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "schedule_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "budget_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "resource_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "risk_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "compliance_agent"
+    },
+    {
+      "source": "schedule_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "budget_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "resource_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "risk_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "compliance_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "696f4ebfb50537828e0b1006",
+      "name": "Project Analysis Coordinator",
+      "type": "manager",
+      "description": "Orchestrates all analysis sub-agents, distributes project data to specialists, aggregates findings into unified gap analysis report with executive summary, prioritized recommendations, and quantified cost/time savings",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "696f4dfb3bd35d7a6606b4e4",
+        "696f4e1c3bd35d7a6606b4f0",
+        "696f4e393bd35d7a6606b50d",
+        "696f4e5db50537828e0b0fb2",
+        "696f4e8d3bd35d7a6606b558"
+      ]
+    },
+    {
+      "agent_id": "696f4dfb3bd35d7a6606b4e4",
+      "name": "Schedule Variance Analyst",
+      "type": "sub-agent",
+      "description": "Analyzes project schedules against baselines, identifies critical path delays, milestone slippages, and schedule compression opportunities for substation construction phases",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696f4e1c3bd35d7a6606b4f0",
+      "name": "Budget Performance Analyst",
+      "type": "sub-agent",
+      "description": "Examines budget utilization, cost variances, earned value metrics, identifies cost overruns by work package, and quantifies potential savings through procurement optimization",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696f4e393bd35d7a6606b50d",
+      "name": "Resource Utilization Analyst",
+      "type": "sub-agent",
+      "description": "Evaluates workforce deployment, equipment utilization, contractor performance, identifies resource bottlenecks and optimization opportunities across substation sites",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696f4e5db50537828e0b0fb2",
+      "name": "Risk Assessment Analyst",
+      "type": "sub-agent",
+      "description": "Analyzes risk registers, identifies unmitigated risks, assesses risk exposure levels, and recommends mitigation strategies with impact quantification",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696f4e8d3bd35d7a6606b558",
+      "name": "Compliance Audit Analyst",
+      "type": "sub-agent",
+      "description": "Reviews regulatory compliance status, safety adherence, environmental clearances, quality benchmarks, and identifies compliance gaps against CERC/CEA standards",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-20",
+    "total_agents": 6,
+    "manager_agents": 1,
+    "sub_agents": 5,
+    "trigger": "Button click - Run Analysis on Dashboard"
+  }
+}

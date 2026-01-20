@@ -1,0 +1,50 @@
+{
+  "agent_name": "Budget Performance Analyst",
+  "agent_id": "696f4e1c3bd35d7a6606b4f0",
+  "test_message": "Analyze budget for substation project: Total budget \u20b9500 crore, planned value \u20b9300 crore (60%), earned value \u20b9225 crore (45%), actual cost \u20b9240 crore, civil work overrun by \u20b915 crore, equipment procurement savings of \u20b98 crore possible.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-20T09:48:14.741984",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "total_budget": 500,
+      "actual_cost": 240,
+      "budget_variance": 60,
+      "budget_variance_percentage": 12,
+      "earned_value_metrics": {
+        "planned_value": 300,
+        "earned_value": 225,
+        "cost_performance_index": 0.94,
+        "schedule_performance_index": 0.75,
+        "estimate_at_completion": 533.33,
+        "estimate_to_complete": 293.33
+      },
+      "cost_overruns": [
+        {
+          "work_package": "Civil Work",
+          "budgeted_cost": 60,
+          "actual_cost": 75,
+          "variance": -15,
+          "variance_percentage": -25,
+          "reason": "Unforeseen site conditions and increased material costs"
+        }
+      ],
+      "savings_opportunities": [
+        {
+          "category": "procurement",
+          "description": "Negotiation and strategic sourcing for substation equipment procurement can result in reduced purchase prices.",
+          "potential_savings": 8,
+          "implementation_difficulty": "medium"
+        }
+      ],
+      "summary": "The project has utilized \u20b9240 crore against a planned value of \u20b9300 crore, with an earned value of \u20b9225 crore, indicating it is both behind schedule (SPI = 0.75) and slightly over budget (CPI = 0.94). While overall spending is currently under the total budget, forecasted end-of-project costs (EAC \u20b9533.33 crore) indicate potential overruns if trends continue. Notable civil work overruns are present, but some of this pressure could be relieved through procurement savings. Proactive cost management and procurement optimization are recommended to mitigate risks and restore financial health."
+    },
+    "metadata": {
+      "agent_name": "Budget Performance Analyst",
+      "timestamp": "2024-06-24T09:15:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"total_budget\": 500,\n    \"actual_cost\": 240,\n    \"budget_variance\": 60,\n    \"budget_variance_percentage\": 12,\n    \"earned_value_metrics\": {\n      \"planned_value\": 300,\n      \"earned_value\": 225,\n      \"cost_performance_index\": 0.94,\n      \"schedule_performance_index\": 0.75,\n      \"estimate_at_completion\": 533.33,\n      \"estimate_to_complete\": 293.33\n    },\n    \"cost_overruns\": [\n      {\n        \"work_package\": \"Civil Work\",\n        \"budgeted_cost\": 60,\n        \"actual_cost\": 75,\n        \"variance\": -15,\n        \"variance_percentage\": -25,\n        \"reason\": \"Unforeseen site conditions and increased material costs\"\n      }\n    ],\n    \"savings_opportunities\": [\n      {\n        \"category\": \"procurement\",\n        \"description\": \"Negotiation and strategic sourcing for substation equipment procurement can result in reduced purchase prices.\",\n        \"potential_savings\": 8,\n        \"implementation_difficulty\": \"medium\"\n      }\n    ],\n    \"summary\": \"The project has utilized \u20b9240 crore against a planned value of \u20b9300 crore, with an earned value of \u20b9225 crore, indicating it is both behind schedule (SPI = 0.75) and slightly over budget (CPI = 0.94). While overall spending is currently under the total budget, forecasted end-of-project costs (EAC \u20b9533.33 crore) indicate potential overruns if trends continue. Notable civil work overruns are present, but some of this pressure could be relieved through procurement savings. Proactive cost management and procurement optimization are recommended to mitigate risks and restore financial health.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Budget Performance Analyst\",\n    \"timestamp\": \"2024-06-24T09:15:00Z\"\n  }\n}"
+}

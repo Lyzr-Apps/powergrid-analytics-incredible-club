@@ -1,0 +1,187 @@
+{
+  "agent_name": "Schedule Variance Analyst",
+  "agent_id": "696f4dfb3bd35d7a6606b4e4",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes project schedules and returns variance metrics, critical path delays, milestone slippages, and compression opportunities",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "overall_variance_days": "string",
+      "critical_path_delays": [
+        {
+          "activity": "string",
+          "planned_date": "string",
+          "actual_forecast_date": "string",
+          "variance_days": "number",
+          "impact": "string"
+        }
+      ],
+      "milestone_slippages": [
+        {
+          "milestone": "string",
+          "baseline_date": "string",
+          "current_forecast": "string",
+          "delay_days": "number",
+          "reason": "string"
+        }
+      ],
+      "compression_opportunities": [
+        {
+          "activity": "string",
+          "potential_savings_days": "number",
+          "method": "string",
+          "feasibility": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "overall_variance_days": "90",
+      "critical_path_delays": [
+        {
+          "activity": "Land Acquisition",
+          "planned_date": "2023-09-01",
+          "actual_forecast_date": "2023-10-16",
+          "variance_days": 45,
+          "impact": "high"
+        },
+        {
+          "activity": "Foundation Work",
+          "planned_date": "2023-10-15",
+          "actual_forecast_date": "2023-11-05",
+          "variance_days": 21,
+          "impact": "high"
+        },
+        {
+          "activity": "Equipment Delivery",
+          "planned_date": "2024-04-01",
+          "actual_forecast_date": "2024-06-01",
+          "variance_days": 61,
+          "impact": "high"
+        }
+      ],
+      "milestone_slippages": [
+        {
+          "milestone": "Foundation Complete",
+          "baseline_date": "2023-11-15",
+          "current_forecast": "2023-12-06",
+          "delay_days": 21,
+          "reason": "Delayed land acquisition and slow progress in foundation work"
+        },
+        {
+          "milestone": "Major Equipment Delivered",
+          "baseline_date": "2024-04-01",
+          "current_forecast": "2024-06-01",
+          "delay_days": 61,
+          "reason": "Vendor production and shipping delays"
+        }
+      ],
+      "compression_opportunities": [
+        {
+          "activity": "Foundation Work",
+          "potential_savings_days": 10,
+          "method": "resource optimization",
+          "feasibility": "medium"
+        },
+        {
+          "activity": "Installation and Testing",
+          "potential_savings_days": 15,
+          "method": "fast-tracking",
+          "feasibility": "medium"
+        },
+        {
+          "activity": "Equipment Installation",
+          "potential_savings_days": 10,
+          "method": "crashing",
+          "feasibility": "low"
+        }
+      ],
+      "summary": "The 400kV substation project schedule is significantly behind baseline, with current physical progress at 45% versus the planned 60% after 12 months. The overall schedule variance is approximately 90 days, mainly driven by critical path delays in land acquisition (45 days), foundation works (21 days), and equipment delivery (61 days). These delays are causing slippages to key milestones that may push the project beyond the 18-month baseline unless effective corrective actions, such as resource optimization and selective fast-tracking, are implemented on subsequent phases. Immediate mitigation is required to recover schedule and avoid further extension of project completion."
+    },
+    "metadata": {
+      "agent_name": "Schedule Variance Analyst",
+      "timestamp": "2024-06-13T12:34:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-20T09:48:03.423809",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "overall_variance_days": "90",
+      "critical_path_delays": [
+        {
+          "activity": "Land Acquisition",
+          "planned_date": "2023-09-01",
+          "actual_forecast_date": "2023-10-16",
+          "variance_days": 45,
+          "impact": "high"
+        },
+        {
+          "activity": "Foundation Work",
+          "planned_date": "2023-10-15",
+          "actual_forecast_date": "2023-11-05",
+          "variance_days": 21,
+          "impact": "high"
+        },
+        {
+          "activity": "Equipment Delivery",
+          "planned_date": "2024-04-01",
+          "actual_forecast_date": "2024-06-01",
+          "variance_days": 61,
+          "impact": "high"
+        }
+      ],
+      "milestone_slippages": [
+        {
+          "milestone": "Foundation Complete",
+          "baseline_date": "2023-11-15",
+          "current_forecast": "2023-12-06",
+          "delay_days": 21,
+          "reason": "Delayed land acquisition and slow progress in foundation work"
+        },
+        {
+          "milestone": "Major Equipment Delivered",
+          "baseline_date": "2024-04-01",
+          "current_forecast": "2024-06-01",
+          "delay_days": 61,
+          "reason": "Vendor production and shipping delays"
+        }
+      ],
+      "compression_opportunities": [
+        {
+          "activity": "Foundation Work",
+          "potential_savings_days": 10,
+          "method": "resource optimization",
+          "feasibility": "medium"
+        },
+        {
+          "activity": "Installation and Testing",
+          "potential_savings_days": 15,
+          "method": "fast-tracking",
+          "feasibility": "medium"
+        },
+        {
+          "activity": "Equipment Installation",
+          "potential_savings_days": 10,
+          "method": "crashing",
+          "feasibility": "low"
+        }
+      ],
+      "summary": "The 400kV substation project schedule is significantly behind baseline, with current physical progress at 45% versus the planned 60% after 12 months. The overall schedule variance is approximately 90 days, mainly driven by critical path delays in land acquisition (45 days), foundation works (21 days), and equipment delivery (61 days). These delays are causing slippages to key milestones that may push the project beyond the 18-month baseline unless effective corrective actions, such as resource optimization and selective fast-tracking, are implemented on subsequent phases. Immediate mitigation is required to recover schedule and avoid further extension of project completion."
+    },
+    "metadata": {
+      "agent_name": "Schedule Variance Analyst",
+      "timestamp": "2024-06-13T12:34:00Z"
+    }
+  },
+  "test_passed": true
+}

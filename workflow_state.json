@@ -1,0 +1,56 @@
+{
+  "workflow_name": "Powergrid Substation Project Gap Analysis System",
+  "status": "complete",
+  "created_at": "2026-01-20",
+  "agents_created": 6,
+  "manager_agent": {
+    "agent_id": "696f4ebfb50537828e0b1006",
+    "name": "Project Analysis Coordinator",
+    "status": "created",
+    "schema_saved": true
+  },
+  "sub_agents": [
+    {
+      "agent_id": "696f4dfb3bd35d7a6606b4e4",
+      "name": "Schedule Variance Analyst",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696f4e1c3bd35d7a6606b4f0",
+      "name": "Budget Performance Analyst",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696f4e393bd35d7a6606b50d",
+      "name": "Resource Utilization Analyst",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696f4e5db50537828e0b0fb2",
+      "name": "Risk Assessment Analyst",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696f4e8d3bd35d7a6606b558",
+      "name": "Compliance Audit Analyst",
+      "status": "created",
+      "schema_saved": true
+    }
+  ],
+  "response_schemas": [
+    "response_schemas/project_analysis_coordinator_response.json",
+    "response_schemas/schedule_variance_analyst_response.json",
+    "response_schemas/budget_performance_analyst_response.json",
+    "response_schemas/resource_utilization_analyst_response.json",
+    "response_schemas/risk_assessment_analyst_response.json",
+    "response_schemas/compliance_audit_analyst_response.json"
+  ],
+  "next_steps": [
+    "UI generation (handled by ui_generator sub-agent)",
+    "Agent testing (handled by agent_testing sub-agent)"
+  ]
+}
